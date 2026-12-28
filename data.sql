@@ -264,7 +264,8 @@ INSERT INTO `wp_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`) VALUE
 (2,	3,	'_wp_page_template',	'default'),
 (46,	24,	'_wp_page_template',	'templates/updates.php'),
 (47,	25,	'_wp_page_template',	'templates/media.php'),
-(48,	26,	'_wp_page_template',	'templates/events.php')
+(48,	26,	'_wp_page_template',	'templates/events.php'),
+(49,	27,	'_wp_page_template',	'templates/contact.php')
 ON DUPLICATE KEY UPDATE `meta_id` = VALUES(`meta_id`), `post_id` = VALUES(`post_id`), `meta_key` = VALUES(`meta_key`), `meta_value` = VALUES(`meta_value`);
 
 DROP TABLE IF EXISTS `wp_posts`;
@@ -308,7 +309,8 @@ INSERT INTO `wp_posts` (`ID`, `post_author`, `post_date`, `post_date_gmt`, `post
 (17,	1,	'2025-02-10 22:44:58',	'0000-00-00 00:00:00',	'',	'Auto Draft',	'',	'auto-draft',	'closed',	'closed',	'',	'',	'',	'',	'2025-02-10 22:44:58',	'0000-00-00 00:00:00',	'',	0,	'http://localhost:8008/?post_type=acf-taxonomy&p=17',	0,	'acf-taxonomy',	'',	0),
 (24,	1,	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	'Atualizações',	'',	'publish',	'closed',	'closed',	'',	'atualizacoes',	'',	'',	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	0,	'http://localhost:8008/?page_id=24',	0,	'page',	'',	0),
 (25,	1,	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	'Mídia',	'',	'publish',	'closed',	'closed',	'',	'midia',	'',	'',	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	0,	'http://localhost:8008/?page_id=25',	0,	'page',	'',	0),
-(26,	1,	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	'Eventos',	'',	'publish',	'closed',	'closed',	'',	'eventos',	'',	'',	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	0,	'http://localhost:8008/?page_id=26',	0,	'page',	'',	0)
+(26,	1,	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	'Eventos',	'',	'publish',	'closed',	'closed',	'',	'eventos',	'',	'',	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	0,	'http://localhost:8008/?page_id=26',	0,	'page',	'',	0),
+(27,	1,	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	'Contato',	'',	'publish',	'closed',	'closed',	'',	'contato',	'',	'',	'2026-12-28 12:00:00',	'2026-12-28 12:00:00',	'',	0,	'http://localhost:8008/?page_id=27',	0,	'page',	'',	0)
 ON DUPLICATE KEY UPDATE `ID` = VALUES(`ID`), `post_author` = VALUES(`post_author`), `post_date` = VALUES(`post_date`), `post_date_gmt` = VALUES(`post_date_gmt`), `post_content` = VALUES(`post_content`), `post_title` = VALUES(`post_title`), `post_excerpt` = VALUES(`post_excerpt`), `post_status` = VALUES(`post_status`), `comment_status` = VALUES(`comment_status`), `ping_status` = VALUES(`ping_status`), `post_password` = VALUES(`post_password`), `post_name` = VALUES(`post_name`), `to_ping` = VALUES(`to_ping`), `pinged` = VALUES(`pinged`), `post_modified` = VALUES(`post_modified`), `post_modified_gmt` = VALUES(`post_modified_gmt`), `post_content_filtered` = VALUES(`post_content_filtered`), `post_parent` = VALUES(`post_parent`), `guid` = VALUES(`guid`), `menu_order` = VALUES(`menu_order`), `post_type` = VALUES(`post_type`), `post_mime_type` = VALUES(`post_mime_type`), `comment_count` = VALUES(`comment_count`);
 
 DROP TABLE IF EXISTS `wp_term_relationships`;

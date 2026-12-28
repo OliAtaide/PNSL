@@ -1,3 +1,4 @@
+<?php $contact = pnsl_contact(); ?>
 <footer class="bg-dark w-full text-white lg:py-[56px] py-[28px] px-4">
 
   <div class="w-full max-w-[960px] mx-auto flex flex-col gap-6 lg:flex-row">
@@ -57,10 +58,10 @@
       <ul class="flex flex-col gap-1">
         <li>PARÓQUIA DE NOSSA SENHORA DE LOURDES</li>
         <li>CNPJ 000.000.000/0001-2</li>
-        <li>Travessa Aprigio Alves, 738 - Areia Preta</li>
-        <li>Natal - RN / 59014-055</li>
-        <li>(84)3615-2860, (84)99631-0213</li>
-        <li>pnslnatal.pascom@gmail.com</li>
+        <li><?php echo esc_html($contact['street']); ?></li>
+        <li><?php echo esc_html($contact['city']); ?></li>
+        <li><?php echo esc_html(implode(', ', $contact['phones'])); ?></li>
+        <li><?php echo esc_html($contact['email']); ?></li>
       </ul>
     </div>
   </div>

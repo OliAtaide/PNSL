@@ -254,6 +254,17 @@ function get_liturgical_color()
     return $color;
 }
 
+// Dados de contato usados no rodapé e na página Contato
+function pnsl_contact()
+{
+    return array(
+        'street' => 'Travessa Aprigio Alves, 738 - Areia Preta',
+        'city' => 'Natal - RN / 59014-055',
+        'phones' => array('(84)3615-2860', '(84)99631-0213'),
+        'email' => 'pnslnatal.pascom@gmail.com',
+    );
+}
+
 function pnsl_is_default_category($category)
 {
     return in_array($category->slug, array('uncategorized', 'sem-categoria'), true);

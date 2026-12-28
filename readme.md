@@ -15,7 +15,7 @@ Na primeira execução, o banco de dados é criado a partir de `data.sql`.
 * Site: <http://localhost:8008>
 * phpMyAdmin: <http://localhost:8080>
 
-As páginas "Atualizações" (`/atualizacoes`), "Mídia" (`/midia`) e "Eventos" (`/eventos`) usam os modelos de mesmo nome do tema. Se ainda não existirem no banco, crie-as no painel do WordPress.
+As páginas "Atualizações" (`/atualizacoes`), "Mídia" (`/midia`), "Eventos" (`/eventos`) e "Contato" (`/contato`) usam os modelos de mesmo nome do tema. Se ainda não existirem no banco, crie-as no painel do WordPress.
 
 ## Estilos
 
