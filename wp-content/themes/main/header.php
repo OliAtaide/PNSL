@@ -7,22 +7,25 @@
   <?php wp_head(); ?>
 </head>
 
+<?php
+// Botão do cabeçalho: entra ou, para quem já está conectado, sai
+$auth_url = is_user_logged_in() ? wp_logout_url(home_url('/')) : wp_login_url(home_url('/'));
+$auth_label = is_user_logged_in() ? 'Sair' : 'Entrar';
+?>
 <body <?php body_class(); ?>>
   <?php wp_body_open(); ?>
 
   <header class="w-full bg-white">
-    <div class="w-full max-w-[960px] m-auto flex items-center p-2 lg:p-0">
+    <div class="w-full max-w-[1180px] m-auto flex items-center p-2 lg:px-4 lg:py-0 xl:px-0">
       <a class="flex items-center gap-4" href="/">
         <img src="<?= get_template_directory_uri() . '/assets/logo.png' ?>" alt="" class="w-[45px] lg:w-[70px]">
-        <div class="text-3xl lg:text-4xl leading-[130%] font-extrabold flex items-center gap-2 liturgical-color">
-          PNSL
-          <div class="hidden lg:block">
-            NATAL
-          </div>
+        <div class="text-3xl leading-[130%] font-extrabold whitespace-nowrap liturgical-color">
+          <span class="xl:hidden">PNSL</span>
+          <span class="hidden xl:inline">Paróquia N Sra de Lourdes</span>
         </div>
       </a>
 
-      <ul class="hidden lg:flex items-center ml-auto gap-[25px] liturgical-color">
+      <ul class="hidden lg:flex items-center ml-auto gap-[18px] whitespace-nowrap liturgical-color">
         <li>
           <a href="/" class="text-base leading-[130%] font-body">
             Home
@@ -35,7 +38,7 @@
         </li>
         <li>
           <a href="/midia" class="text-base leading-[130%] font-body">
-            Mídia
+            Mídias
           </a>
         </li>
         <li>
@@ -55,24 +58,9 @@
         </li>
       </ul>
 
-      <div id="auth-action" class="items-center ml-[25px] hidden lg:flex ">
-        <!-- <?php if (is_user_logged_in()) : ?>
-                <a href="<?php echo home_url('/minha-conta'); ?>" class="text-base font-body text-primary">
-                    Minha Conta
-                </a>
-                |
-                <a href="<?php echo wp_logout_url(home_url()); ?>" class="text-base font-body text-primary">
-                    Sair
-                </a>
-            <?php else : ?>
-                <a href="<?php echo wp_login_url(home_url()); ?>" class="text-base font-body text-primary">
-                    Entrar
-                </a>
-            <?php endif; ?> -->
-        <!-- <a href="<?php echo wp_login_url(home_url()); ?>" class="text-base font-body text-primary w-[90px] h-[34px] flex items-center justify-center liturgical-color-bg rounded-lg text-white leading-[130%] font-medium">
-                Entrar
-            </a> -->
-      </div>
+      <a href="<?php echo esc_url($auth_url); ?>" class="hidden lg:flex items-center justify-center ml-[18px] w-[90px] h-[34px] shrink-0 rounded-lg liturgical-color-bg text-white text-base font-body font-semibold">
+        <?php echo esc_html($auth_label); ?>
+      </a>
 
       <svg id="mobile-menu-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="22" viewBox="0 0 28 22" fill="none" class="block lg:hidden ml-auto mr-2 liturgical-color-stroke">
         <line x1="1" y1="1" x2="27" y2="1" stroke-width="2" stroke-linecap="round" />
@@ -94,13 +82,13 @@
         <ul class="flex flex-col gap-6 h-[90%] mt-[24px]">
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/">Home</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/atualizacoes">Atualizações</a></li>
-          <li><a class="text-base leading-[130%] font-body liturgical-color" href="/midia">Mídia</a></li>
+          <li><a class="text-base leading-[130%] font-body liturgical-color" href="/midia">Mídias</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/contribua-conosco">Contribua Conosco</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/contato">Contato</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/eventos">Eventos</a></li>
           <li class="mt-auto">
-            <a href="<?php echo wp_login_url(home_url()); ?>" class="text-base font-body text-primary w-[90px] h-[34px] flex items-center justify-center liturgical-color-bg rounded-lg text-white leading-[130%] font-medium">
-              Entrar
+            <a href="<?php echo esc_url($auth_url); ?>" class="text-base font-body w-[90px] h-[34px] flex items-center justify-center liturgical-color-bg rounded-lg text-white leading-[130%] font-medium">
+              <?php echo esc_html($auth_label); ?>
             </a>
           </li>
         </ul>

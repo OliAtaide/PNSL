@@ -649,8 +649,8 @@ video {
   margin-bottom: 0.75rem;
 }
 
-.ml-\[25px\] {
-  margin-left: 25px;
+.ml-\[18px\] {
+  margin-left: 18px;
 }
 
 .ml-auto {
@@ -783,6 +783,10 @@ video {
   max-width: 1140px;
 }
 
+.max-w-\[1180px\] {
+  max-width: 1180px;
+}
+
 .max-w-\[960px\] {
   max-width: 960px;
 }
@@ -847,12 +851,16 @@ video {
   gap: 10px;
 }
 
-.gap-\[25px\] {
-  gap: 25px;
+.gap-\[18px\] {
+  gap: 18px;
 }
 
 .self-center {
   align-self: center;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
 }
 
 .break-words {
@@ -1165,13 +1173,19 @@ video {
     border-bottom-width: 1px;
   }
 
-  .lg\:p-0 {
-    padding: 0px;
-  }
-
   .lg\:px-0 {
     padding-left: 0px;
     padding-right: 0px;
+  }
+
+  .lg\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .lg\:py-0 {
+    padding-top: 0px;
+    padding-bottom: 0px;
   }
 
   .lg\:py-\[56px\] {
@@ -1200,11 +1214,6 @@ video {
     line-height: 2.25rem;
   }
 
-  .lg\:text-4xl {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
-  }
-
   .lg\:text-5xl {
     font-size: 3rem;
     line-height: 1;
@@ -1217,6 +1226,14 @@ video {
 }
 
 @media (min-width: 1280px) {
+  .xl\:inline {
+    display: inline;
+  }
+
+  .xl\:hidden {
+    display: none;
+  }
+
   .xl\:px-0 {
     padding-left: 0px;
     padding-right: 0px;
