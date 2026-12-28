@@ -4,6 +4,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        sans: ["'Inter'", "sans-serif"],
         body: ["'Inter'", "sans-serif"],
         highlight: ["'Averia Serif Libre'"],
         article: ["'Courier Prime'"],
@@ -11,6 +12,7 @@ module.exports = {
       },
       colors: {
         "dark": "#212121",
+        "navy": "#394966",
       }
     },
   },

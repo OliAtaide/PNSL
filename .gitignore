@@ -50,3 +50,6 @@ wp-config.php
 
 
 # End of https://www.toptal.com/developers/gitignore/api/wordpress
+
+# Telas exportadas do Figma
+/figma/

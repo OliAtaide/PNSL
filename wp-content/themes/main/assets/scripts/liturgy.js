@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 document.documentElement.style.setProperty('--liturgical-color', 'grey');
                 break;
             case 'Roxo':
-                document.documentElement.style.setProperty('--liturgical-color', 'purple');
+                document.documentElement.style.setProperty('--liturgical-color', '#7a5a9b');
                 break;
             case 'Preto':
                 document.documentElement.style.setProperty('--liturgical-color', 'black');

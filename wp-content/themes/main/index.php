@@ -1,26 +1,21 @@
 <?php get_header(); ?>
 
-<section class="container mx-auto bg-white rounded-t-2xl p-6">
+<main class="page-shell">
+<?php get_template_part('parts/page-banner'); ?>
+<section class="page-card">
+
+    <h1 class="section-title border-b border-black pb-[10px]"><?php echo is_search() ? 'Busca: ' . esc_html(get_search_query(false)) : 'Últimas atualizações'; ?></h1>
 
     <?php if (have_posts()): ?>
         <?php while (have_posts()): the_post(); ?>
-            <div class="border-b py-8">
-                <div class="flex gap-1 items-center">
-                    <div class="liturgical-color font-bold leading-[135%] tracking-[-1%] font-base">
-                        <?php echo get_the_category_list(', '); ?>
-                    </div>
-                    <div>
-                        | <?php echo get_the_date('d-m-Y'); ?>
-                    </div>
-                </div>
-                <h2 class="text-2xl font-bold"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-                <p class="text-sm font-light leading-[150%] tracking-[-1%]"><?php the_excerpt(); ?></p>
-            </div>
+            <?php get_template_part('parts/post-card'); ?>
         <?php endwhile; ?>
+        <?php the_posts_pagination(array('prev_next' => false)); ?>
     <?php else: ?>
-        <p>No posts found.</p>
+        <p>Nenhuma matéria encontrada.</p>
     <?php endif; ?>
 
 </section>
+</main>
 
 <?php get_footer(); ?>

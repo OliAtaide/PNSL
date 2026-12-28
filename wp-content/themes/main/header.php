@@ -94,7 +94,7 @@
         <ul class="flex flex-col gap-6 h-[90%] mt-[24px]">
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/">Home</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/atualizacoes">Atualizações</a></li>
-          <li><a class="text-base leading-[130%] font-body liturgical-color" href="/atualizacoes">Mídia</a></li>
+          <li><a class="text-base leading-[130%] font-body liturgical-color" href="/midia">Mídia</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/contribua-conosco">Contribua Conosco</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/contato">Contato</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/eventos">Eventos</a></li>
@@ -132,11 +132,14 @@
     </div>
   </header>
 
-  <div class="container m-auto flex items-center p-0 lg:p-2 lg:p-0 !pt-0">
-    <div class="hidden lg:flex gap-2 items-center bg-white p-2 text-[12px] rounded-b-lg w-fit ml-auto z-10">
+  <?php $liturgical_color = get_liturgical_color(); ?>
+  <?php if ($liturgical_color !== '') : ?>
+  <div class="relative z-10 w-full max-w-[960px] mx-auto">
+    <div class="absolute top-0 right-4 lg:right-0 flex gap-2 items-center bg-white p-2 text-[12px] rounded-b-lg w-fit uppercase">
       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="16" viewBox="0 0 12 16" class="liturgical-color">
         <path d="M1.33869e-07 1.99995V15.4996C-6.33938e-05 15.5865 0.0224845 15.6718 0.0654246 15.7473C0.108365 15.8227 0.170217 15.8857 0.244892 15.93C0.319567 15.9743 0.404491 15.9984 0.491305 15.9999C0.578119 16.0014 0.66383 15.9803 0.74 15.9386L6 13.0687L11.26 15.9386C11.3362 15.9803 11.4219 16.0014 11.5087 15.9999C11.5955 15.9984 11.6804 15.9743 11.7551 15.93C11.8298 15.8857 11.8916 15.8227 11.9346 15.7473C11.9775 15.6718 12.0001 15.5865 12 15.4996V1.99995C12 1.46953 11.7893 0.960837 11.4142 0.585773C11.0391 0.210709 10.5304 0 10 0L2 0C1.46957 0 0.960859 0.210709 0.585786 0.585773C0.210714 0.960837 1.33869e-07 1.46953 1.33869e-07 1.99995Z" />
       </svg>
-      <span class="font-body liturgical-color">Cor Litúrgica: Roxo</span>
+      <span class="font-body liturgical-color">Cor Litúrgica: <?php echo esc_html($liturgical_color); ?></span>
     </div>
   </div>
+  <?php endif; ?>

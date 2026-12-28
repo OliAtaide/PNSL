@@ -1,6 +1,6 @@
-<section class="w-full max-w-[960px] mx-auto bg-white rounded-t-2xl p-6">
+<section class="relative w-full max-w-[960px] mx-auto bg-white rounded-t-2xl p-6">
 
-    <h2 class="liturgical-color text-2xl liturgical-color font-bold border-b mt-[59px] pb-[10px] uppercase">Últimas Atualizações</h2>
+    <h2 class="section-title border-b border-black mt-[59px] pb-[10px]">Últimas Atualizações</h2>
 
     <?php
     $args = array(
@@ -11,26 +11,11 @@
 
     if ( $query->have_posts() ) :
         while ( $query->have_posts() ) : $query->the_post();
-            // Formata a data para dd-mm-aaaa
-            $post_date = get_the_date('d-m-Y');
-            ?>
-            <div class="border-b py-8">
-                <div class="flex gap-1 items-center">
-                    <div class="liturgical-color font-bold leading-[135%] tracking-[-1%] font-base">
-                        PASCOM
-                    </div>
-                    <div>
-                        | <?php echo $post_date; ?>
-                    </div>
-                </div>
-                <h2 class="text-2xl font-bold"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-                <p class="text-sm font-light leading-[150%] tracking-[-1%]"><?php the_excerpt(); ?></p>
-            </div>
-            <?php
+            get_template_part('parts/post-card', null, array('heading' => 'h3'));
         endwhile;
         wp_reset_postdata();
     else :
-        echo '<p>No posts found.</p>';
+        echo '<p>Nenhuma matéria encontrada.</p>';
     endif;
     ?>
 
