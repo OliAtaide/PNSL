@@ -52,7 +52,7 @@
     </div>
 
     <div class="flex items-start flex-col lg:flex-row gap-6">
-      <img src="<?php echo esc_url(content_url('/uploads/2024/12/BRASAO-CINZA-1.png')); ?>" alt="Brasão da Paróquia"
+      <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/logo-footer.png'); ?>" alt="Brasão da Paróquia"
         class="hidden lg:block">
       <ul class="flex flex-col gap-1">
         <li>PARÓQUIA DE NOSSA SENHORA DE LOURDES</li>
