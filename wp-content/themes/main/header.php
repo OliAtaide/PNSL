@@ -42,11 +42,6 @@ $auth_label = is_user_logged_in() ? 'Sair' : 'Entrar';
           </a>
         </li>
         <li>
-          <a href="/contribua-conosco" class="text-base leading-[130%] font-body">
-            Contribua Conosco
-          </a>
-        </li>
-        <li>
           <a href="/contato" class="text-base leading-[130%] font-body">
             Contato
           </a>
@@ -58,9 +53,6 @@ $auth_label = is_user_logged_in() ? 'Sair' : 'Entrar';
         </li>
       </ul>
 
-      <a href="<?php echo esc_url($auth_url); ?>" class="hidden lg:flex items-center justify-center ml-[18px] w-[90px] h-[34px] shrink-0 rounded-lg liturgical-color-bg text-white text-base font-body font-semibold">
-        <?php echo esc_html($auth_label); ?>
-      </a>
 
       <svg id="mobile-menu-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="22" viewBox="0 0 28 22" fill="none" class="block lg:hidden ml-auto mr-2 liturgical-color-stroke">
         <line x1="1" y1="1" x2="27" y2="1" stroke-width="2" stroke-linecap="round" />
@@ -83,14 +75,8 @@ $auth_label = is_user_logged_in() ? 'Sair' : 'Entrar';
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/">Home</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/atualizacoes">Atualizações</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/midia">Mídias</a></li>
-          <li><a class="text-base leading-[130%] font-body liturgical-color" href="/contribua-conosco">Contribua Conosco</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/contato">Contato</a></li>
           <li><a class="text-base leading-[130%] font-body liturgical-color" href="/eventos">Eventos</a></li>
-          <li class="mt-auto">
-            <a href="<?php echo esc_url($auth_url); ?>" class="text-base font-body w-[90px] h-[34px] flex items-center justify-center liturgical-color-bg rounded-lg text-white leading-[130%] font-medium">
-              <?php echo esc_html($auth_label); ?>
-            </a>
-          </li>
         </ul>
       </div>
 

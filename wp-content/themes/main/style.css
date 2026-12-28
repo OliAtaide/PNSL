@@ -28,7 +28,7 @@ Version: 0.1
   margin-bottom: -380px;
   text-align: end;
   color: white;
-  height: 100vh;
+  height: 720px;
 }
 .index-header .index-header-inner {
   display: flex;
@@ -61,7 +61,8 @@ Version: 0.1
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: -1;
 }
 .swiper-carousel .swiper-slide .swiper-slide-info {
@@ -135,7 +136,8 @@ Version: 0.1
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .index-about-header .about-info .info-text {
   color: white;
@@ -147,6 +149,7 @@ Version: 0.1
 .index-about-header .about-info .info-subtitle,
 .index-about-header .about-info .info-date {
   font-style: italic;
+  width: -moz-fit-content;
   width: fit-content;
   border-radius: 5px 0 5px 0;
   padding: 0 4px;
@@ -246,7 +249,8 @@ Version: 0.1
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .media .swiper-media .swiper-slide .swiper-slide-info {
   position: relative;
@@ -379,7 +383,8 @@ footer a {
 .post-card-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .updates-filter {
@@ -536,6 +541,4 @@ footer a {
   .article-share-status:empty {
     display: none;
   }
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
