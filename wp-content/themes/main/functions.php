@@ -75,7 +75,7 @@ function register_slide_post_type()
     register_post_type('slide', $args);
 }
 
-// Campos das matérias e dos álbuns. Ficam no código para acompanhar o tema em qualquer instalação.
+// Campos das matérias, dos álbuns e dos eventos. Ficam no código para acompanhar o tema em qualquer instalação.
 function pnsl_register_fields()
 {
     acf_add_local_field_group(array(
@@ -125,6 +125,44 @@ function pnsl_register_fields()
             ),
         ),
     ));
+
+    acf_add_local_field_group(array(
+        'key' => 'group_pnsl_evento',
+        'title' => 'Dados do evento',
+        'fields' => array(
+            array(
+                'key' => 'field_pnsl_evento_data',
+                'label' => 'Data',
+                'name' => 'data_evento',
+                'type' => 'date_picker',
+                'required' => 1,
+                'display_format' => 'd/m/Y',
+                'return_format' => 'd-m-Y',
+                'instructions' => 'O evento sai da página no dia seguinte a esta data.',
+            ),
+            array(
+                'key' => 'field_pnsl_evento_hora',
+                'label' => 'Horário',
+                'name' => 'hora_evento',
+                'type' => 'time_picker',
+                'required' => 1,
+                'display_format' => 'H:i',
+                'return_format' => 'H:i',
+            ),
+            array(
+                'key' => 'field_pnsl_evento_local',
+                'label' => 'Local',
+                'name' => 'local_evento',
+                'type' => 'text',
+                'required' => 1,
+            ),
+        ),
+        'location' => array(
+            array(
+                array('param' => 'post_type', 'operator' => '==', 'value' => 'evento'),
+            ),
+        ),
+    ));
 }
 add_action('acf/init', 'pnsl_register_fields'); // Só dispara se o plugin ACF estiver ativo
 
@@ -153,6 +191,32 @@ function pnsl_register_album_post_type()
     ));
 }
 add_action('init', 'pnsl_register_album_post_type');
+
+// Eventos da página Eventos. Também não têm página própria.
+function pnsl_register_event_post_type()
+{
+    register_post_type('evento', array(
+        'labels' => array(
+            'name' => 'Eventos',
+            'singular_name' => 'Evento',
+            'add_new' => 'Adicionar evento',
+            'add_new_item' => 'Adicionar evento',
+            'edit_item' => 'Editar evento',
+            'new_item' => 'Novo evento',
+            'search_items' => 'Buscar eventos',
+            'not_found' => 'Nenhum evento encontrado.',
+            'featured_image' => 'Imagem do evento',
+            'set_featured_image' => 'Definir imagem do evento',
+            'remove_featured_image' => 'Remover imagem do evento',
+            'use_featured_image' => 'Usar como imagem do evento',
+        ),
+        'public' => false,
+        'show_ui' => true,
+        'menu_icon' => 'dashicons-calendar-alt',
+        'supports' => array('title', 'thumbnail'),
+    ));
+}
+add_action('init', 'pnsl_register_event_post_type');
 
 function get_liturgical_color()
 {
@@ -262,6 +326,26 @@ function pnsl_album_query_args($filters)
     }
 
     return $args;
+}
+
+// Eventos de hoje em diante, do mais próximo ao mais distante
+function pnsl_event_query_args()
+{
+    // Fuso de Natal, qualquer que seja o fuso configurado no WordPress,
+    // para o evento de hoje não sumir antes da meia-noite
+    $today = new DateTime('now', new DateTimeZone('America/Fortaleza'));
+
+    return array(
+        'post_type' => 'evento',
+        'post_status' => 'publish',
+        'posts_per_page' => 100,
+        'no_found_rows' => true,
+        'meta_query' => array(
+            'dia' => array('key' => 'data_evento', 'value' => $today->format('Ymd'), 'compare' => '>='),
+            'hora' => array('key' => 'hora_evento', 'compare' => 'EXISTS'),
+        ),
+        'orderby' => array('dia' => 'ASC', 'hora' => 'ASC'),
+    );
 }
 
 function pnsl_updates_query_args($filters, $paged)
