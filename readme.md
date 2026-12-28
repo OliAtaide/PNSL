@@ -1,32 +1,39 @@
-# Teste de desenvolvimento Wordpress (Olivas Digital)
+# PNSL: Paróquia de Nossa Senhora de Lourdes
 
-Bem-vindo ao nosso desafio de codificação React! Este teste avalia suas habilidades em desenvolver aplicações web interativas com React. Sua tarefa é construir uma aplicação que interaja com APIs externas e exiba dados de forma clara e eficiente. Estamos ansiosos para ver sua criatividade e qualidade de código em prática.
+Site da Paróquia de Nossa Senhora de Lourdes (Arquidiocese de Natal), feito em WordPress com um tema próprio em `wp-content/themes/main`.
 
-## Instruções
+## Como rodar
 
-### Pré-requisitos
-
-Docker é necessário para carregar esse projeto.
-
-* [Windows](https://docs.docker.com/windows/started)
-* [OS X](https://docs.docker.com/mac/started/)
-* [Linux](https://docs.docker.com/linux/started/)
-
-### Uso
-
-#### Parametros
-
-Para carregar o projeto e importar o banco de dados (data.sql) é necessário o comando:
+É necessário ter o [Docker](https://docs.docker.com/get-started/get-docker/) instalado.
 
 ```shell
 docker compose up -d --build
 ```
 
+Na primeira execução, o banco de dados é criado a partir de `data.sql`.
+
+* Site: <http://localhost:8008>
+* phpMyAdmin: <http://localhost:8080>
+
+As páginas "Atualizações" (`/atualizacoes`) e "Mídia" (`/midia`) usam os modelos de mesmo nome do tema. Se ainda não existirem no banco, crie-as no painel do WordPress.
+
+## Estilos
+
+Depois de alterar os estilos ou as classes do Tailwind, gere o CSS novamente:
+
+```shell
+cd wp-content/themes/main
+npm install
+npx tailwindcss -i src/input.css -o src/output.css
+npx sass style.scss style.css
+```
+
 ## Tecnologias
 
-* [Wordpress](https://wordpress.com/pt-br/)
-* [PHPMyAdmin](https://www.phpmyadmin.net/)
-* [MariaDB](https://mariadb.org/)
+* [WordPress](https://br.wordpress.org/)
+* [Advanced Custom Fields](https://www.advancedcustomfields.com/)
+* [Tailwind CSS](https://v3.tailwindcss.com/) e [Sass](https://sass-lang.com/)
+* [MariaDB](https://mariadb.org/) e [phpMyAdmin](https://www.phpmyadmin.net/)
 
 ## Autores
 
