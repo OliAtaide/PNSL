@@ -1,6 +1,6 @@
-<section class="relative w-full max-w-[960px] mx-auto bg-white rounded-t-2xl p-6">
+<section class="w-full max-w-[960px] mx-auto px-4 lg:px-0 pt-10 lg:pt-20 pb-10 lg:pb-20">
 
-    <h2 class="section-title border-b border-black mt-[59px] pb-[10px]">Últimas Atualizações</h2>
+    <h2 class="section-title lg:border-b border-black pb-[10px] lg:!text-[32px]">Últimas Atualizações</h2>
 
     <?php
     $args = array(
@@ -19,6 +19,7 @@
     endif;
     ?>
 
-    <a href="/atualizacoes" class="w-full liturgical-color-bg text-white flex justify-center items-center h-[34px] rounded mx-auto max-w-[360px] mt-4 font-semibold" >Ver Mais</a>
+    <a href="/atualizacoes/" class="lg:hidden w-full liturgical-color-bg text-white flex justify-center items-center h-[44px] rounded-lg mt-4 font-semibold">Ver Mais</a>
+    <a href="/atualizacoes/" class="hidden lg:inline-block mt-8 text-navy text-xl font-semibold uppercase hover:underline">Clique aqui para mais atualizações</a>
 
 </section>

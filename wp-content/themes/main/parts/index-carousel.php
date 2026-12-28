@@ -6,7 +6,7 @@ $args = array(
 $query = new WP_Query($args);
 ?>
 
-<div class="w-full max-w-[960px] mx-auto">
+<div class="w-full max-w-[960px] mx-auto px-4 lg:px-0">
   <div class="swiper swiper-carousel mySwiper">
     <div class="swiper-wrapper">
       <?php

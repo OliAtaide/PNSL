@@ -1,5 +1,5 @@
 <div class="index-about-header">
-  <div class="w-full max-w-[960px] mx-auto">
+  <div class="w-full max-w-[960px] mx-auto px-4 lg:px-0">
     <div class="about-info flex">
       <img src="https://placehold.co/320x240?text=Foto+Padre" alt="">
       <div class="info-text">
@@ -22,10 +22,10 @@
 </div>
 
 <div class="index-about">
-  <div class="w-full max-w-[960px] mx-auto">
-    <div class="about-title">
+  <div class="w-full max-w-[960px] mx-auto px-4 lg:px-0">
+    <h2 class="about-title">
       RESUMO DA HISTÓRIA DO PADRE JOÃO MARIA
-    </div>
+    </h2>
     <p class="about-text">
       Nascido em 1848 na Fazenda Logradouro, região de Caicó, ele se destacou por sua vida dedicada aos pobres e
       doentes. Formado no Seminário da Prainha, foi contemporâneo de figuras como Padre Cícero. Conhecido como o

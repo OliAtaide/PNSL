@@ -13,6 +13,7 @@ module.exports = {
       colors: {
         "dark": "#212121",
         "navy": "#394966",
+        "pale": "#eef5f6",
       }
     },
   },

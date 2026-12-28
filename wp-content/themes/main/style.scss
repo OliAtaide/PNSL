@@ -50,6 +50,10 @@ Version: 0.1
   }
 }
 
+.index-header-no-slides {
+  margin-bottom: 0 !important;
+}
+
 .swiper-carousel {
   .swiper-slide {
     aspect-ratio: 16 / 9;
@@ -181,7 +185,7 @@ Version: 0.1
 
     .info-date {
       font-size: 12px;
-      font-weight: light;
+      font-weight: 300;
       background-color: #040605;
     }
   }
@@ -193,18 +197,19 @@ Version: 0.1
   .about-title {
     font-size: 32px;
     font-weight: bold;
-    text-align: center;
-    margin-bottom: 60px;
+    text-align: start;
+    margin-bottom: 40px;
   }
 
   .about-text {
-    font-weight: light;
+    font-weight: 300;
     line-height: 2;
     text-indent: 2em;
     text-align: justify;
   }
 
   .about-credit {
+    margin-top: 32px;
     font-size: 20px;
     text-align: end;
   }
@@ -233,7 +238,7 @@ Version: 0.1
     padding: 30px 0;
 
     .about-title {
-      text-align: start !important;
+      color: #394966;
       font-size: 20px !important;
       margin-bottom: 30px;
     }
