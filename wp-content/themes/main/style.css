@@ -1,0 +1,282 @@
+/*!
+Theme Name: PNSL Theme
+Version: 0.1
+*/
+:root {
+  --liturgical-color: transparent;
+}
+
+.liturgical-color {
+  color: var(--liturgical-color);
+  fill: var(--liturgical-color);
+}
+
+.liturgical-color-bg {
+  background-color: var(--liturgical-color);
+}
+
+.liturgical-color-stroke {
+  stroke: var(--liturgical-color);
+}
+
+.index-header {
+  background-image: url("assets/header_web.png");
+  background-size: cover;
+  background-clip: unset;
+  padding-top: 80px;
+  padding-bottom: 300px;
+  margin-bottom: -380px;
+  text-align: end;
+  color: white;
+  height: 100vh;
+}
+.index-header .index-header-inner {
+  display: flex;
+  flex-direction: column;
+}
+.index-header .index-header-inner img {
+  align-self: end;
+}
+.index-header .index-header-inner .index-title {
+  font-size: 36px;
+  font-weight: bolder;
+}
+.index-header .index-header-inner .index-subtitle {
+  letter-spacing: 0.35em;
+}
+
+.swiper-carousel .swiper-slide {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+}
+.swiper-carousel .swiper-slide img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.swiper-carousel .swiper-slide .swiper-slide-info {
+  position: absolute;
+  left: 40px;
+  bottom: 96px;
+  color: white;
+}
+.swiper-carousel .swiper-slide .swiper-slide-title {
+  font-size: 36px;
+  font-weight: bolder;
+}
+.swiper-carousel .swiper-slide .swiper-slide-text {
+  font-size: 20px;
+}
+.swiper-carousel .swiper-pagination {
+  bottom: 40px;
+}
+.swiper-carousel .swiper-pagination-bullet {
+  background-color: white;
+  opacity: 1;
+  width: 16px !important;
+  height: 16px !important;
+  margin-left: 8px !important;
+  margin-right: 8px !important;
+}
+.swiper-carousel .swiper-pagination-bullet-active {
+  background-color: #54c1ff !important;
+}
+
+@media screen and (max-width: 767px) {
+  .index-header {
+    background-size: cover;
+    background-position: center;
+    margin-bottom: -250px;
+    height: 75vh;
+  }
+  .index-header img {
+    width: 105px;
+  }
+  .index-header .index-title,
+  .index-header .index-subtitle {
+    font-size: 1em !important;
+  }
+  .container {
+    width: 90%;
+  }
+  .swiper-carousel .swiper-slide {
+    aspect-ratio: 7/9 !important;
+  }
+  .swiper-carousel .swiper-pagination {
+    bottom: 20px;
+  }
+  .swiper-carousel .swiper-pagination-bullet {
+    width: 12px !important;
+    height: 12px !important;
+    margin-left: 6px !important;
+    margin-right: 6px !important;
+  }
+}
+.index-about-header {
+  background-image: url("https://placehold.co/1440x1360/64ADC3/000?text=Foto+Padre");
+  background-size: cover;
+  height: 720px;
+  padding: 80px 0;
+}
+.index-about-header .about-info {
+  gap: 1em;
+}
+.index-about-header .about-info img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.index-about-header .about-info .info-text {
+  color: white;
+}
+.index-about-header .about-info .info-title {
+  font-weight: bolder;
+  font-size: 36px;
+}
+.index-about-header .about-info .info-subtitle,
+.index-about-header .about-info .info-date {
+  font-style: italic;
+  width: fit-content;
+  border-radius: 5px 0 5px 0;
+  padding: 0 4px;
+}
+.index-about-header .about-info .info-subtitle {
+  font-size: 20px;
+  background-color: #1B92BB;
+}
+.index-about-header .about-info .info-date {
+  font-size: 12px;
+  font-weight: light;
+  background-color: #040605;
+}
+
+.index-about {
+  padding: 60px 0;
+}
+.index-about .about-title {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.index-about .about-text {
+  font-weight: light;
+  line-height: 2;
+  text-indent: 2em;
+  text-align: justify;
+}
+.index-about .about-credit {
+  font-size: 20px;
+  text-align: end;
+}
+
+@media screen and (max-width: 767px) {
+  .index-about-header {
+    padding: 5% 0;
+  }
+  .index-about-header img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .index-about-header .info-title {
+    font-size: 14px !important;
+  }
+  .index-about-header .info-subtitle,
+  .index-about-header .info-date {
+    font-size: 6px !important;
+  }
+  .index-about {
+    padding: 30px 0;
+  }
+  .index-about .about-title {
+    text-align: start !important;
+    font-size: 20px !important;
+    margin-bottom: 30px;
+  }
+  .index-about .about-text {
+    font-size: 14px !important;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+  .index-about .about-credit {
+    font-size: 10px !important;
+  }
+}
+.swiper-media {
+  padding: 1em 0;
+}
+.swiper-media .swiper-pagination {
+  position: static;
+  margin-top: 3em;
+}
+.swiper-media .swiper-pagination-bullet {
+  background-color: #D9D9D9;
+  width: 20px;
+  height: 20px;
+  margin-left: 5px !important;
+  margin-right: 5px !important;
+}
+.swiper-media .swiper-slide {
+  aspect-ratio: 9/16;
+  display: flex;
+  padding: 40px;
+  align-items: end;
+  text-align: center;
+}
+.swiper-media .swiper-slide .swiper-slide-title {
+  text-transform: uppercase;
+  color: white;
+}
+.swiper-media .swiper-slide .swiper-slide-text {
+  color: black;
+}
+
+.media {
+  background-color: white;
+  padding: 1em 0;
+}
+.media .container-title {
+  color: #455470;
+  font-size: 32px;
+  font-weight: bold;
+}
+.media .container-subtitle {
+  display: flex;
+  gap: 0.5em;
+  margin-left: 1em;
+}
+.media .container-subtitle svg {
+  fill: #455470;
+  width: 20px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+form input,
+form button {
+  border-radius: 0.5em;
+  border: 1px solid black;
+  padding: 0.5em 1em;
+}
+form button {
+  border-color: #394966;
+  background-color: #394966;
+  color: white;
+  font-weight: bold;
+}
+
+footer a {
+  font-weight: 300;
+}
+
+/*# sourceMappingURL=style.css.map */
